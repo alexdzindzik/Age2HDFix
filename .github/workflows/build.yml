@@ -1,0 +1,58 @@
+name: Build Age2HDFix (x86)
+
+on:
+  push:
+    branches: [ main ]
+    tags: [ 'v*' ]
+  pull_request:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: windows-latest
+    env:
+      VSLANG: 1033
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup MSVC x86 developer environment
+        uses: ilammy/msvc-dev-cmd@v1
+        with:
+          arch: x86
+
+      - name: Configure and build (Release x86)
+        shell: cmd
+        run: |
+          cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release
+          cmake --build build --clean-first
+
+      - name: Verify x86 binary, exports, and dependencies
+        shell: cmd
+        run: |
+          dumpbin /headers build\version.dll | findstr /C:"machine (x86)"
+          dumpbin /exports build\version.dll
+          dumpbin /dependents build\version.dll
+
+      - name: Stage artifact package and checksums
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force -Path dist | Out-Null
+          Copy-Item build\version.dll, README.md, README.pt-BR.md, CHANGELOG.md, LICENSE dist\
+          Compress-Archive -Path dist\* -DestinationPath Age2HDFix-x86.zip -Force
+          $dllHash = (Get-FileHash build\version.dll -Algorithm SHA256).Hash
+          $zipHash = (Get-FileHash Age2HDFix-x86.zip -Algorithm SHA256).Hash
+          @(
+            "$dllHash  version.dll"
+            "$zipHash  Age2HDFix-x86.zip"
+          ) | Set-Content -Path SHA256SUMS.txt -Encoding ASCII
+
+      - name: Upload build artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: Age2HDFix-x86
+          path: |
+            Age2HDFix-x86.zip
+            SHA256SUMS.txt

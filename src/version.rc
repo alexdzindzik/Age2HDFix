@@ -1,0 +1,30 @@
+#include <winver.h>
+
+VS_VERSION_INFO VERSIONINFO
+FILEVERSION     1,0,0,0
+PRODUCTVERSION  1,0,0,0
+FILEFLAGSMASK   0x3FL
+FILEFLAGS       0x0L
+FILEOS          VOS_NT_WINDOWS32
+FILETYPE        VFT_DLL
+FILESUBTYPE     VFT2_UNKNOWN
+BEGIN
+    BLOCK "StringFileInfo"
+    BEGIN
+        BLOCK "040904B0"
+        BEGIN
+            VALUE "CompanyName",      "Alessandro Dzindzik"
+            VALUE "FileDescription",  "Age2HDFix - Non-destructive HUD scaling & sharp upscaling wrapper for Age of Empires II: HD Edition"
+            VALUE "FileVersion",      "1.0.0.0"
+            VALUE "InternalName",     "Age2HDFix"
+            VALUE "LegalCopyright",   "Copyright (c) 2026 Alessandro Dzindzik (MIT License)"
+            VALUE "OriginalFilename", "version.dll"
+            VALUE "ProductName",      "Age2HDFix"
+            VALUE "ProductVersion",   "1.0.0"
+        END
+    END
+    BLOCK "VarFileInfo"
+    BEGIN
+        VALUE "Translation", 0x409, 1200
+    END
+END

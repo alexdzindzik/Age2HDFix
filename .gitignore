@@ -1,0 +1,9 @@
+build/
+release/
+*.dll
+*.zip
+*.log
+*.exp
+*.lib
+*.pdb
+*.ini
